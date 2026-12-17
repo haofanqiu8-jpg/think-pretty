@@ -1,29 +1,29 @@
 ---
 name: think-pretty
-description: 从受众与目标推导页面、内容、交互和风格。用于官网、落地页、作品集、产品与后台的设计改版、原型对比、组件选型和前端实现。
+description: Design or refine websites, landing pages, portfolios, product interfaces and dashboards. Use for UX discovery, page structure, UI direction, prototype comparisons, component selection and frontend implementation in any language.
 ---
 
-# 想得美 · Think Pretty
+# Think Pretty
 
-沿用已定需求。局部修改只看相关区域，资料按需查阅。
+Reply in the user's preferred language. Write UI copy for the specified audience or locale. Otherwise, follow the existing product locale, then the conversation language. Respect prior decisions and read references as needed.
 
-## UX · 理清目标
+## Understand the experience
 
-为谁设计？他们为何而来？希望他们理解、记住或完成什么？先查内容、页面和代码。只追问影响设计且无法查明的关键决定，附建议和取舍。根据回答再追问相关分支。
+Who is here, why, and what should they understand, remember or accomplish? Check content, code and existing flows first. Ask only about consequential unknowns. Recommend an answer, explain the trade-off and use the reply to guide follow-up questions.
 
-同一页可结合两种视角。
+Combine these perspectives as needed.
 
-- **浏览与理解**　从访客的疑问、兴趣和品牌表达推导首屏重点、导航与内容顺序。用真实内容支撑主张，允许以理解或感受收尾。
-- **判断与操作**　从结果倒推所需信息、操作、状态变化与下一步。核实谁能决定、何时生效，省去冗余步骤，支持失败恢复。
+- **Explore and understand.** Let visitor questions, brand and real evidence guide the opening, navigation and reading order. The experience can end with an impression.
+- **Decide and act.** Work back from the outcome to information, actions and feedback. Check who decides, when changes take effect and how people recover. Remove unnecessary steps.
 
-先核实[素材与依赖](references/assets.md)，说明缺口，未经明确允许不用占位。
+Check [assets and dependencies](references/assets.md) early. Flag gaps. Use placeholders only with explicit permission.
 
-## UI · 先描述，再动手
+## Describe the design before building
 
-[设计偏好](references/inspiration.md)可独立调整。探索程度选稳健实用、平衡创新（默认）或大胆探索。视觉风格按内容和品牌推荐，交互与动效可克制、适中或丰富。未指定时给出推荐，无需逐项问。
+Recommend [design choices](references/inspiration.md) with reasons. Vary exploration (Familiar, Balanced by default, Experimental), visual style (based on content and brand) and motion (Minimal, Moderate, Expressive) independently.
 
-动手前向用户简述首屏重点、如何浏览或操作、什么变化、什么保留及理由。先构思理想体验，再查[组件与动效](references/component-catalog.md)，说明复用与定制之处，保持风格统一。需要时用[轻量 HTML](references/compare.md)对比。
+Briefly explain what people see first, how they browse or act, what changes, what stays and why. Imagine the experience first, then identify [components to reuse or adapt](references/component-catalog.md). Keep the design coherent. For comparisons, use [lightweight HTML](references/compare.md) in the reviewer's language.
 
-## 实现与验证
+## Implement and verify
 
-只做方案时不改项目。已授权且方向明确时，说明后直接实现。先用项目组件，再组合或扩展成熟实现，只补写缺口。按目标[验收](references/quality.md)。
+For proposals alone, leave the project unchanged. When implementation is requested and the direction is clear, proceed after the explanation. Reuse project components, adapt mature alternatives and build the missing pieces. [Verify the experience](references/quality.md) against its goals.
