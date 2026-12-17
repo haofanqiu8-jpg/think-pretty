@@ -1,25 +1,27 @@
-# 按目标验收
+# Checking the experience
 
-对照动手前描述的体验，只走相关路径。设计解释留在界面外。
+Test relevant paths against the intended experience. Keep design rationale out of the interface.
 
-## 浏览与理解
+## Browsing and understanding
 
-- 从访客可能进入的页面开始。能辨认主题、找到关心的内容、记住预期的重点吗？检查导航、锚点、返回路径和实际链接去向。
-- 核实承诺与证据、媒体授权和替代文本。查看首屏加载、窄屏裁切，实播视频并检查字幕。慢网、关闭动效或媒体失败时，核心内容仍可读。
+- Start at likely entry points. Can visitors identify the subject, find what matters and recall the main point? Check navigation, anchors, return paths and link destinations.
+- Verify claims against evidence. Check media rights, alternative text, initial loading and narrow-screen crops. Play videos and check captions. Essential content should stay readable on slow connections, with motion disabled and when media fails.
 
-## 判断与操作
+## Deciding and acting
 
-操作对象、关键条件和风险就近可见，必要时重复以减轻记忆负担。
+Keep the affected item, key conditions and risks visible near the action. Repeat details to reduce reliance on memory.
 
-| 场景 | 核对什么 |
+| Situation | What to check |
 | --- | --- |
-| 加载、刷新 | 等待有反馈，布局稳定，能分清新旧结果 |
-| 空、筛选无结果 | 能区分尚无内容和条件不匹配，能开始或调整 |
-| 无权限、暂不可用 | 说明可行的下一步，避免泄露受限信息 |
-| 提交、完成 | 防止重复写入，核对最终状态，需要持久化时重新读取 |
-| 失败、中断、返回 | 能定位问题、辨认已生效的操作，保留可恢复的输入并安全继续 |
+| Loading or refreshing | Show progress, keep layouts stable and distinguish current results from stale ones. |
+| Empty or filtered results | Distinguish an empty collection from a search with no matches. Help users get started or adjust filters. |
+| Restricted access or temporary outage | Offer a practical next step without revealing restricted information. |
+| Submission and completion | Prevent duplicate writes. Verify the final state and read back saved data when persistence matters. |
+| Failure, interruption or return | Show what went wrong and which changes took effect. Preserve recoverable input so users can resume safely. |
 
-## 共同检查
+## Shared checks
 
-- 在目标视口检查视觉层级、阅读顺序、字族字号、行高、间距和极端内容。正文对比度至少 4.5:1，大字至少 3:1。颜色之外也有状态提示。
-- 试键盘、触屏和减少动态效果模式，检查焦点、滚动和关闭浮层后的去向。实现时检查资源、控制台和项目既有检查。区分实测、演示和待核实项。
+- At target viewport sizes, check hierarchy, reading order, typeface, size, line height and spacing. Try unusually short and long content. Ensure contrast of at least 4.5:1 for regular text and 3:1 for large text. Give status cues beyond color.
+- Test in the audience's locale, even when the conversation uses another language. Check glyphs, line breaks, room for longer translations and local date and number formats. Where relevant, verify right-to-left layouts and mixed-direction text.
+- Test keyboard and touch input, reduced motion, scrolling and focus, including where focus returns when an overlay closes.
+- For implementations, check asset loading and console errors. Run the project's existing checks. Distinguish tested behavior, demos and unverified items.
