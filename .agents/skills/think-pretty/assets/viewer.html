@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{TITLE}}</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4f1;color:#222923;font:15px/1.55 "Inter","PingFang SC",system-ui,sans-serif}
+main{max-width:1800px;margin:auto;padding:clamp(16px,3.5vw,52px)}header{border-bottom:1px solid #cdd3ca;padding-bottom:20px}
+h1{margin:0;font-size:clamp(24px,3vw,38px);letter-spacing:-.04em}p{margin:.45em 0 0;color:#515b52}
+.switch{display:flex;flex-wrap:wrap;gap:4px;margin:20px 0}.switch button{background:transparent;color:#3c493e;border:1px solid transparent;border-radius:7px;font:inherit;padding:6px 12px;cursor:pointer}
+.switch button[aria-pressed=true]{background:#fff;color:#1b3e2d;border-color:#acb7ad}.switch button:focus-visible{outline:3px solid #317955;outline-offset:1px}
+#panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px;align-items:start}
+article{background:white;border:1px solid #cdd3ca;border-radius:12px;overflow:hidden;min-width:0}
+.caption{padding:14px 17px;border-bottom:1px solid #dce1da}.caption h2{font-size:17px;margin:0;color:#263a2d}.caption p{margin:2px 0 0;font-size:14px}
+.stage{overflow:hidden;background:white}.stage iframe{display:block;border:0;background:white}
+#panels.single .stage{overflow:auto}article[hidden]{display:none}
+</style></head>
+<body><main><header><h1>{{TITLE}}</h1><p id="question"></p></header>
+<div class="switch" id="switch" role="group" aria-label="对比视图"></div><div id="panels"></div></main>
+<script type="application/json" id="data">{{PAYLOAD}}</script>
+<script>
+const config = JSON.parse(document.getElementById('data').textContent);
+const panels = document.getElementById('panels');
+const buttons = document.getElementById('switch');
+document.getElementById('question').textContent = config.question;
+let selected = -1;
+
+function content(option) {
+  const doc = new DOMParser().parseFromString(config.base, 'text/html');
+  for (const node of doc.querySelectorAll('[data-part]')) {
+    const name = node.getAttribute('data-part');
+    if (Object.hasOwn(option.parts, name)) node.innerHTML = option.parts[name];
+  }
+  const style = doc.createElement('style');
+  style.textContent = option.css;
+  doc.head.append(style);
+  return '<!doctype html>' + doc.documentElement.outerHTML;
+}
+
+function resize() {
+  for (const stage of panels.querySelectorAll('.stage')) {
+    if (!stage.clientWidth) continue;
+    const scale = selected === -1 ? Math.min(1, stage.clientWidth / config.width) : 1;
+    stage.style.height = Math.ceil(config.height * scale) + (selected >= 0 && stage.clientWidth < config.width ? 18 : 0) + 'px';
+    stage.firstElementChild.style.zoom = scale;
+  }
+}
+
+function view(index) {
+  selected = index;
+  panels.classList.toggle('single', index >= 0);
+  [...panels.children].forEach((panel, i) => { panel.hidden = index >= 0 && index !== i; });
+  [...buttons.children].forEach((button, i) => button.setAttribute('aria-pressed', String(i === index + 1)));
+  resize();
+}
+
+function addButton(label, index) {
+  const button = document.createElement('button');
+  button.textContent = label;
+  button.addEventListener('click', () => view(index));
+  buttons.append(button);
+}
+
+addButton('并排比较', -1);
+config.options.forEach((option, index) => {
+  const panel = document.createElement('article');
+  panel.innerHTML = '<div class="caption"><h2></h2><p></p></div><div class="stage"></div>';
+  panel.querySelector('h2').textContent = option.name;
+  panel.querySelector('p').textContent = option.note;
+  const frame = document.createElement('iframe');
+  frame.title = option.name;
+  frame.width = config.width;
+  frame.height = config.height;
+  frame.setAttribute('sandbox', 'allow-scripts');
+  frame.srcdoc = content(option);
+  panel.querySelector('.stage').append(frame);
+  panels.append(panel);
+  addButton('原寸 · ' + option.name, index);
+});
+new ResizeObserver(resize).observe(panels);
+view(-1);
+</script></body></html>
