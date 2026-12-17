@@ -1,4 +1,4 @@
-/* 在目标页面的浏览器上下文中求值，用返回值搭建静态骨架。 */
+/* Run on the page to capture the layout and language for a shared baseline. */
 (() => {
   const shellSelector = 'header,nav,aside,footer,[role="navigation"],[role="contentinfo"]';
   const selector = shellSelector + ',main,section,article,form,table,[role="main"],[role="region"],[role="dialog"],h1,h2,h3';
@@ -21,6 +21,8 @@
     .slice(0, 6).map(node => ({tag: node.localName, name: (node.alt || label(node)).slice(0, 40), box: rect(node)}));
   const links = pick(root, 'a[href]', 8);
   return {
+    lang: document.documentElement.lang,
+    dir: textStyle.direction,
     viewport: [innerWidth, innerHeight],
     type: [textStyle.fontFamily, textStyle.fontSize, textStyle.lineHeight],
     colors: [textStyle.color, textStyle.backgroundColor, getComputedStyle(document.body).backgroundColor],
