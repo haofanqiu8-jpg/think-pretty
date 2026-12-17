@@ -1,22 +1,28 @@
-# 轻量 HTML 对比
+# Lightweight HTML comparisons
 
-至少两个方向就绪时生成对比页，现状可算一项。只有一个可展示时，说明其余方向缺什么。局部取舍只做相关区域。
+Build a comparison when two or more directions have usable content. The current design can count as one. For a single viable option, show it and explain what the others need. Keep local choices scoped to the affected region.
 
-比较交互时固定配色，比较配色时固定交互。比较整体方向时共用目标、真实内容与视口，只复用不变的骨架。比较叙事时允许重排区段，看首屏和滚动后的衔接。交互要能试到结果，动效能重放。演示与生产写入隔离。
+Hold color constant when comparing interaction, and interaction constant when comparing color. For a broader direction, use the same goal, real content and viewport. Reorder sections when testing a narrative. Make key actions testable and motion replayable. Keep demos isolated from production writes.
 
-## 只提取一次结构
+## Capture the shared structure once
 
-- 有源码时从目标路由摘取布局、样式变量、必要内容和变化区域。
-- 有运行页面时，可在页面上下文执行 [page_outline.js](../scripts/page_outline.js) 提取结构摘要，对照局部 DOM 和实际画面。
-- 只有截图时按可见区域、比例与层级还原，注明未验证的行为。新页面由目标与内容推导结构。
+- From source, extract the relevant route's layout, tokens, content and changing regions.
+- On a running page, [page_outline.js](../scripts/page_outline.js) can summarize layout, language and direction. Check the result against the visible page and local DOM.
+- With a screenshot, reconstruct only visible structure and note unverified behavior. For new pages, derive the layout from audience needs and content.
 
-## 只写方案差异
+## Write only the differences
 
-1. 在 `base.html` 内联共用样式、媒体和逻辑，给每个可替换区域的外层标记唯一的 `data-part`。
-2. 在 `options.json` 写入 `title` 和 `options` 数组。可选 `question`（共用任务）、`width` 和 `height`（逻辑视口像素）。
-3. 每项必填 `name`。取舍写在 `note`，留在小样外。`css` 只写样式差异。`parts` 将区域名映射到相对清单的 HTML 文件路径，片段替换区域内部内容。避免同时替换父子区域。
-4. 生成单文件，在浏览器检查并排和原寸视图，试用关键操作。
+1. Inline shared styles, media and behavior in `base.html`. Give each replaceable container a unique `data-part`. Set the prototype's own `<html lang>` and `dir` for its audience.
+2. In `options.json`, provide `title` and an `options` array. Optional fields include `question` for the shared task and `width` and `height` for the viewport in pixels.
+3. Each option needs a `name`. Put trade-offs in `note`, style differences in `css` and replacements in `parts`. Map each region name to an HTML file relative to the manifest. Fragments replace the region's contents. Avoid replacing both a parent and its child.
+4. Build the file with Python 3. Try both views and the key interactions in a browser.
 
 ```sh
-python3 "<Skill目录>/scripts/build_compare.py" base.html options.json compare.html
+python3 "<skill-directory>/scripts/build_compare.py" base.html options.json compare.html
 ```
+
+## Set the review language
+
+Set the top-level `lang` to the reviewer's language tag. It defaults to the baseline's language, then English. Optional `dir` accepts `ltr`, `rtl` or `auto`. Write the title, question, option names and notes in the review language. The viewer preserves the prototype's own language and direction.
+
+Controls are available in English, Simplified and Traditional Chinese, Spanish, French, German, Portuguese, Japanese, Korean and Arabic. For other languages, supply translated strings in a top-level `labels` object. Its keys are `group` (accessible name), `compare` (side-by-side button) and `actualSize` (single-view prefix). Missing labels use the language defaults or English.
