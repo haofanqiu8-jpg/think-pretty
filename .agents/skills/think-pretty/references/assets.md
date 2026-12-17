@@ -1,15 +1,15 @@
-# 素材与依赖
+# Assets and dependencies
 
-先找决定方案能否成立的内容。在授权范围内主动取得、核实，说明缺什么、影响哪里。共用依赖只说一次。
+Find and verify the assets and features the design depends on, within the authorized scope. Report each gap once and explain its impact.
 
-| 需要什么 | 去哪里找 | 核对什么 |
+| Need | Where to look | What to verify |
 | --- | --- | --- |
-| 品牌、产品、人物、场地 | 项目素材、品牌包、权利人原片、真实截图 | 主体、版本、用途、清晰度、移动端裁切 |
-| 摄影、插画 | 先查项目媒体库，再按主体、动作和构图检索 | 文件、作者、许可与署名，参见 [Commons 复用说明](https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia) |
-| 视频 | 版本实录、授权原片，氛围镜头可查 [Mixkit](https://mixkit.co/free-stock-video/) | [许可](https://mixkit.co/license/)，实际播放检查关键动作、画幅、时长、首帧、声音和字幕 |
-| 品牌主张、案例、价格、评价、指标 | 内容库、业务字段、官方资料、已批准政策 | 事实依据、公开授权、日期、单位、适用范围 |
-| 功能 | 接口、权限、路由、播放器、组件 | 哪些内容能展示，哪些操作能执行 |
+| Brands, products, people, places | Project files, brand kits, originals from rights holders, actual screenshots | Subject, version, use, resolution and mobile crop. Match screenshots to the audience's language and region. |
+| Photos and illustrations | Check the project library first, then search by subject, action and composition. | Full file, creator, license and attribution. See the [Wikimedia Commons reuse guide](https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia). |
+| Video | Recordings of the relevant release, licensed originals, [Mixkit](https://mixkit.co/free-stock-video/) for atmospheric footage | Check the [license](https://mixkit.co/license/). Play the clip to verify the key action, framing, duration, first frame, audio and captions. |
+| Claims, case studies, prices, reviews, metrics | Content libraries, product data, official sources, approved policies | Evidence, permission to publish, dates, units and scope |
+| Features | APIs, permissions, routes, players and components | What users can see and do |
 
-缩略图、参考作品和待授权文件只算候选。原创或生成作品可作正式素材，展示特定对象的实貌须有真实来源。
+Treat thumbnails, reference designs and files awaiting permission as candidates only. Original or generated artwork can be final. Use authentic sources to show what a specific subject looks like.
 
-材料不足时只展示能成立的部分，指出其余方向所需的具体材料。获准占位时标明替换项。避免用灰框、无关图库照、虚构指标或无片源的播放按钮掩盖缺口。
+Show only what the available material supports and list what's still needed. Use placeholders only with explicit permission and label them for replacement. Avoid gray boxes, unrelated stock photos, invented metrics and play buttons without video.
