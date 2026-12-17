@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="{{LANG}}" dir="{{DIR}}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{TITLE}}</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f3f4f1;color:#222923;font:15px/1.55 "Inter","PingFang SC",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#f3f4f1;color:#222923;font:15px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
 main{max-width:1800px;margin:auto;padding:clamp(16px,3.5vw,52px)}header{border-bottom:1px solid #cdd3ca;padding-bottom:20px}
-h1{margin:0;font-size:clamp(24px,3vw,38px);letter-spacing:-.04em}p{margin:.45em 0 0;color:#515b52}
-.switch{display:flex;flex-wrap:wrap;gap:4px;margin:20px 0}.switch button{background:transparent;color:#3c493e;border:1px solid transparent;border-radius:7px;font:inherit;padding:6px 12px;cursor:pointer}
+h1{margin:0;font-size:clamp(24px,3vw,38px)}p{margin:.45em 0 0;color:#515b52}
+.switch{display:flex;flex-wrap:wrap;gap:4px;margin:20px 0}.switch button{max-width:100%;overflow-wrap:anywhere;background:transparent;color:#3c493e;border:1px solid transparent;border-radius:7px;font:inherit;padding:6px 12px;cursor:pointer}
 .switch button[aria-pressed=true]{background:#fff;color:#1b3e2d;border-color:#acb7ad}.switch button:focus-visible{outline:3px solid #317955;outline-offset:1px}
 #panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px;align-items:start}
 article{background:white;border:1px solid #cdd3ca;border-radius:12px;overflow:hidden;min-width:0}
@@ -14,12 +14,37 @@ article{background:white;border:1px solid #cdd3ca;border-radius:12px;overflow:hi
 #panels.single .stage{overflow:auto}article[hidden]{display:none}
 </style></head>
 <body><main><header><h1>{{TITLE}}</h1><p id="question"></p></header>
-<div class="switch" id="switch" role="group" aria-label="对比视图"></div><div id="panels"></div></main>
+<div class="switch" id="switch" role="group"></div><div id="panels"></div></main>
 <script type="application/json" id="data">{{PAYLOAD}}</script>
 <script>
 const config = JSON.parse(document.getElementById('data').textContent);
 const panels = document.getElementById('panels');
 const buttons = document.getElementById('switch');
+const root = document.documentElement;
+const language = root.lang.toLowerCase().split('-')[0];
+const translations = {
+  en: ['Comparison view', 'Side by side', 'Actual size'],
+  zh: ['对比视图', '并排比较', '原寸'],
+  hant: ['比較檢視', '並排比較', '原始大小'],
+  es: ['Vista comparativa', 'En paralelo', 'Tamaño real'],
+  fr: ['Vue comparative', 'Côte à côte', 'Taille réelle'],
+  de: ['Vergleichsansicht', 'Nebeneinander', 'Originalgröße'],
+  pt: ['Modo de comparação', 'Lado a lado', 'Tamanho real'],
+  ja: ['比較表示', '並べて比較', '原寸'],
+  ko: ['비교 보기', '나란히 보기', '실제 크기'],
+  ar: ['عرض المقارنة', 'جنبًا إلى جنب', 'الحجم الفعلي']
+};
+const key = /^zh-(Hant|TW|HK|MO)(-|$)/i.test(root.lang) ? 'hant' : language;
+const [group, compare, actualSize] = translations[key] || translations.en;
+const labels = {group, compare, actualSize, ...config.labels};
+buttons.setAttribute('aria-label', labels.group);
+if (root.dir === 'auto') {
+  try {
+    const locale = new Intl.Locale(root.lang);
+    const info = locale.getTextInfo?.() || locale.textInfo;
+    if (info) root.dir = info.direction;
+  } catch { /* Keep the browser's automatic text direction. */ }
+}
 document.getElementById('question').textContent = config.question;
 let selected = -1;
 
@@ -59,7 +84,7 @@ function addButton(label, index) {
   buttons.append(button);
 }
 
-addButton('并排比较', -1);
+addButton(labels.compare, -1);
 config.options.forEach((option, index) => {
   const panel = document.createElement('article');
   panel.innerHTML = '<div class="caption"><h2></h2><p></p></div><div class="stage"></div>';
@@ -73,7 +98,7 @@ config.options.forEach((option, index) => {
   frame.srcdoc = content(option);
   panel.querySelector('.stage').append(frame);
   panels.append(panel);
-  addButton('原寸 · ' + option.name, index);
+  addButton(labels.actualSize + ' · ' + option.name, index);
 });
 new ResizeObserver(resize).observe(panels);
 view(-1);
