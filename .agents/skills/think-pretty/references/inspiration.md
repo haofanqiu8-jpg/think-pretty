@@ -1,15 +1,17 @@
-# 从体验推导设计偏好
+# Choosing a design direction
 
-沿用已定偏好。方向开放时，用一句话给出推荐组合和理由，让用户知道哪些选项可以单独调整。需要选风格时，提供两三个有实质差异的方向并标出首选。小改动沿用现状。
+Respect established preferences. For small changes, match the existing design. When the direction is open, recommend a combination and give the reason in one sentence. Each choice can vary independently. When the user wants alternatives, offer two or three distinct directions and explain your preference.
 
-- **探索程度**　「稳健实用」沿用熟悉的结构和操作。「平衡创新」保留熟悉路径，在关键位置尝试新表达。「大胆探索」可重构叙事、空间或操作方式，主动跨行业找灵感。
-- **视觉风格**　从内容、受众和品牌提炼气质。说明什么值得放大、哪些信息要并排、哪里适合停留。检查去掉标志和品牌色后还有什么辨识度。
-- **交互与动效**　「克制」保留必要反馈。「适中」帮助理解层级与变化。「丰富」可用连续转场、手势或滚动讲故事。大胆的构图也可以完全静止。各档都要易读、易用、一致。
+- **Exploration.** Familiar uses established layouts and controls. Balanced (default) keeps the main path familiar and innovates at key moments. Experimental can rethink the narrative, layout or interaction, drawing ideas from other industries.
+- **Visual style.** Let the content, audience and brand guide the tone. What deserves emphasis? What belongs side by side? Where might readers pause? Would the design still be recognizable without the logo and brand colors?
+- **Interaction and motion.** Minimal provides essential feedback. Moderate clarifies hierarchy and state changes. Expressive can use transitions, gestures or scrolling to tell a story. A bold composition can stay still. Keep every approach readable, usable and consistent.
 
-## 按目标构思
+## Browsing and understanding
 
-**浏览与理解**　访客为何愿意继续看？什么作品、细节或证据最有说服力？从内容关系决定自由浏览、顺序叙事或分层深入。考虑首访、直达内页和回访的差异。按需要安排下一步，避免套用固定栏目和重复的行动按钮。
+What draws visitors in? Which examples or details make the strongest case? Let the content guide whether visitors browse freely, follow a sequence or explore in depth. Consider first visits, deep links and return visits. Offer next steps where useful. Avoid formulaic sections and repeated calls to action.
 
-**判断与操作**　用户正在心算、记忆或反复切换什么？能否换入口、换比较单位或直接操作对象？看相同内容如何支持[按时间比较](https://archive.fosdem.org/2025/schedule/day/saturday/)和[按专题阅读](https://archive.fosdem.org/2025/schedule/track/design/)，或[用实物解释尺寸](https://pudding.cool/2018/08/pockets/)。
+## Deciding and acting
 
-可借鉴成熟产品和组件演示。保留有用的行业惯例，区分[产品设计建议](https://www.carbondesignsystem.com/building-blocks/core/components/data-table/guidelines)和 [WCAG 键盘要求](https://www.w3.org/TR/WCAG22/#keyboard)。若现成组件妨碍核心体验，保留创意，只复用适合的部分。
+What do users have to calculate, remember or switch between? Could they start elsewhere, compare in common units or act directly on an item? See how one schedule supports [comparing times](https://archive.fosdem.org/2025/schedule/day/saturday/) and [browsing by topic](https://archive.fosdem.org/2025/schedule/track/design/), or how [everyday objects convey size](https://pudding.cool/2018/08/pockets/).
+
+Study established products and component demos. Keep useful conventions and distinguish [product design guidance](https://www.carbondesignsystem.com/building-blocks/core/components/data-table/guidelines) from [WCAG keyboard requirements](https://www.w3.org/TR/WCAG22/#keyboard). Reuse only the parts that support the intended experience.
